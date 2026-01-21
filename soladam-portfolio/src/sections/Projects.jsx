@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import { ExternalLink, Github, X, TrendingUp, Users, Clock } from 'lucide-react'
@@ -6,6 +6,20 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null)
+
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+    
+    // Cleanup on unmount
+    return () => {
+      document.body.style.overflow = 'unset'
+    }
+  }, [selectedProject])
 
   const projects = [
     {
@@ -184,79 +198,79 @@ const Projects = () => {
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.9, opacity: 0, y: 20 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+                className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal Header */}
-                <div className={`relative h-64 bg-gradient-to-br ${selectedProject.gradient} rounded-t-3xl flex items-center justify-center`}>
-                  <div className="text-9xl">{selectedProject.image}</div>
+                <div className={`relative h-40 bg-gradient-to-br ${selectedProject.gradient} rounded-t-2xl flex items-center justify-center`}>
+                  <div className="text-6xl">{selectedProject.image}</div>
                   <button
                     onClick={() => setSelectedProject(null)}
-                    className="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
+                    className="absolute top-3 right-3 p-2 bg-white/30 backdrop-blur-sm rounded-full hover:bg-white/50 transition-colors"
                   >
-                    <X className="text-white" size={24} />
+                    <X className="text-white" size={20} />
                   </button>
                 </div>
                 
-                <div className="p-8">
-                  <h3 className="text-4xl font-heading font-bold text-neutral-900 mb-4">
+                <div className="p-6">
+                  <h3 className="text-2xl font-heading font-bold text-neutral-900 mb-3">
                     {selectedProject.title}
                   </h3>
                   
                   {/* Metrics */}
-                  <div className="grid grid-cols-3 gap-4 mb-8">
-                    <div className="glass p-4 rounded-xl text-center">
-                      <Users className="mx-auto text-primary-600 mb-2" size={24} />
-                      <p className="text-2xl font-bold text-neutral-900">{selectedProject.metrics.users}</p>
+                  <div className="grid grid-cols-3 gap-3 mb-6">
+                    <div className="glass p-3 rounded-lg text-center">
+                      <Users className="mx-auto text-primary-600 mb-1" size={18} />
+                      <p className="text-lg font-bold text-neutral-900">{selectedProject.metrics.users}</p>
                       <p className="text-xs text-neutral-600">Users</p>
                     </div>
-                    <div className="glass p-4 rounded-xl text-center">
-                      <TrendingUp className="mx-auto text-success mb-2" size={24} />
-                      <p className="text-2xl font-bold text-neutral-900">{selectedProject.metrics.growth}</p>
+                    <div className="glass p-3 rounded-lg text-center">
+                      <TrendingUp className="mx-auto text-success mb-1" size={18} />
+                      <p className="text-lg font-bold text-neutral-900">{selectedProject.metrics.growth}</p>
                       <p className="text-xs text-neutral-600">Growth</p>
                     </div>
-                    <div className="glass p-4 rounded-xl text-center">
-                      <Clock className="mx-auto text-accent-600 mb-2" size={24} />
-                      <p className="text-2xl font-bold text-neutral-900">{selectedProject.metrics.timeline}</p>
+                    <div className="glass p-3 rounded-lg text-center">
+                      <Clock className="mx-auto text-accent-600 mb-1" size={18} />
+                      <p className="text-lg font-bold text-neutral-900">{selectedProject.metrics.timeline}</p>
                       <p className="text-xs text-neutral-600">Timeline</p>
                     </div>
                   </div>
                   
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                     <div>
-                      <h4 className="text-xl font-bold text-primary-600 mb-3 flex items-center gap-2">
-                        <span className="w-1 h-6 bg-primary-600 rounded"></span>
+                      <h4 className="text-base font-bold text-primary-600 mb-2 flex items-center gap-2">
+                        <span className="w-1 h-4 bg-primary-600 rounded"></span>
                         Overview
                       </h4>
-                      <p className="text-neutral-700 leading-relaxed">{selectedProject.details}</p>
+                      <p className="text-sm text-neutral-700 leading-relaxed">{selectedProject.details}</p>
                     </div>
                     
                     <div>
-                      <h4 className="text-xl font-bold text-primary-600 mb-3 flex items-center gap-2">
-                        <span className="w-1 h-6 bg-primary-600 rounded"></span>
+                      <h4 className="text-base font-bold text-primary-600 mb-2 flex items-center gap-2">
+                        <span className="w-1 h-4 bg-primary-600 rounded"></span>
                         Problem
                       </h4>
-                      <p className="text-neutral-700 leading-relaxed">{selectedProject.problem}</p>
+                      <p className="text-sm text-neutral-700 leading-relaxed">{selectedProject.problem}</p>
                     </div>
                     
                     <div>
-                      <h4 className="text-xl font-bold text-primary-600 mb-3 flex items-center gap-2">
-                        <span className="w-1 h-6 bg-primary-600 rounded"></span>
+                      <h4 className="text-base font-bold text-primary-600 mb-2 flex items-center gap-2">
+                        <span className="w-1 h-4 bg-primary-600 rounded"></span>
                         Solution
                       </h4>
-                      <p className="text-neutral-700 leading-relaxed">{selectedProject.solution}</p>
+                      <p className="text-sm text-neutral-700 leading-relaxed">{selectedProject.solution}</p>
                     </div>
                     
                     <div>
-                      <h4 className="text-xl font-bold text-primary-600 mb-3 flex items-center gap-2">
-                        <span className="w-1 h-6 bg-primary-600 rounded"></span>
-                        Technologies Used
+                      <h4 className="text-base font-bold text-primary-600 mb-2 flex items-center gap-2">
+                        <span className="w-1 h-4 bg-primary-600 rounded"></span>
+                        Technologies
                       </h4>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2">
                         {selectedProject.tech.map((tech, index) => (
                           <span
                             key={index}
-                            className={`px-4 py-2 bg-gradient-to-r ${selectedProject.gradient} text-white rounded-xl text-sm font-semibold shadow-lg`}
+                            className={`px-3 py-1 bg-gradient-to-r ${selectedProject.gradient} text-white rounded-lg text-xs font-semibold`}
                           >
                             {tech}
                           </span>
@@ -265,7 +279,7 @@ const Projects = () => {
                     </div>
                   </div>
                   
-                  <div className="flex gap-4 mt-8">
+                  <div className="flex gap-3 mt-6">
                     {selectedProject.liveUrl && (
                       <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
                         <Button variant="primary" className="w-full">

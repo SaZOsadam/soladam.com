@@ -1,9 +1,37 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Button from '../components/Button'
 import { Code, Cpu, Sparkles, Github, Linkedin, Mail, ArrowDown } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const Hero = () => {
+  const [displayText, setDisplayText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+  const fullText = "Sarah Oladiran"
+  
+  useEffect(() => {
+    const typeSpeed = isDeleting ? 50 : 100
+    const pauseTime = isDeleting ? 500 : 2000
+    
+    if (!isDeleting && displayText === fullText) {
+      setTimeout(() => setIsDeleting(true), pauseTime)
+      return
+    }
+    
+    if (isDeleting && displayText === '') {
+      setTimeout(() => setIsDeleting(false), pauseTime)
+      return
+    }
+    
+    const timeout = setTimeout(() => {
+      setDisplayText(prev => 
+        isDeleting 
+          ? prev.slice(0, -1)
+          : fullText.slice(0, prev.length + 1)
+      )
+    }, typeSpeed)
+    
+    return () => clearTimeout(timeout)
+  }, [displayText, isDeleting])
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -87,7 +115,10 @@ const Hero = () => {
               className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight"
             >
               Hi, I'm{' '}
-              <span className="text-gradient animate-gradient">Sarah Oladiran</span>
+              <span className="text-gradient animate-gradient">
+                {displayText}
+                <span className="animate-pulse">|</span>
+              </span>
             </motion.h1>
             
             <motion.p

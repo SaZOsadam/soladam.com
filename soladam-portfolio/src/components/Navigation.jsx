@@ -6,10 +6,16 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
+      
+      // Calculate scroll progress
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight
+      const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0
+      setScrollProgress(progress)
       
       const sections = ['home', 'about', 'skills', 'projects', 'journey', 'contact']
       const current = sections.find(section => {
@@ -31,7 +37,6 @@ const Navigation = () => {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
     { name: 'Journey', href: '#journey' },
     { name: 'Contact', href: '#contact' },
@@ -42,8 +47,7 @@ const Navigation = () => {
       {/* Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-600 to-accent-600 z-50 origin-left"
-        style={{ scaleX: 0 }}
-        animate={{ scaleX: typeof window !== 'undefined' ? window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) : 0 }}
+        style={{ transform: `scaleX(${scrollProgress})` }}
       />
       
       <motion.nav

@@ -41,7 +41,7 @@ const Footer = () => {
               "I build, break, fix, and learn."
             </p>
             <p className="text-neutral-500 text-sm">
-              Building technology with purpose and passion from Lagos, Nigeria.
+              Building technology with purpose and passion.
             </p>
           </motion.div>
 
@@ -101,7 +101,7 @@ const Footer = () => {
           className="border-t border-neutral-800 pt-8 text-center"
         >
           <p className="text-neutral-400 flex items-center justify-center gap-2">
-            &copy; {currentYear} Sarah Oladiran. Made with <Heart size={16} className="text-error fill-error animate-pulse" /> in Lagos
+            &copy; {currentYear} Sarah Oladiran. Made with <Heart size={16} className="text-error fill-error animate-pulse" />
           </p>
         </motion.div>
       </div>

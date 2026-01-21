@@ -29,7 +29,7 @@ const About = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-primary-600 to-accent-600 mx-auto rounded-full"></div>
           <p className="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
-            From Lagos to the world, building technology with purpose and passion
+            Building technology with purpose and passion
           </p>
         </motion.div>
 
@@ -63,7 +63,7 @@ const About = () => {
                 transition={{ duration: 3, repeat: Infinity }}
                 className="absolute -bottom-4 -right-4 glass px-6 py-3 rounded-2xl shadow-colored"
               >
-                <p className="text-sm font-semibold text-primary-600">Based in Lagos 🇳🇬</p>
+                <p className="text-sm font-semibold text-primary-600">Available Worldwide 🌍</p>
               </motion.div>
             </div>
           </motion.div>
@@ -77,7 +77,7 @@ const About = () => {
             className="space-y-6"
           >
             <p className="text-lg text-neutral-700 leading-relaxed">
-              I'm a <span className="font-semibold text-gradient-accent">Frontend Developer</span> and <span className="font-semibold text-gradient-accent">Web Designer</span> based in Lagos, Nigeria. I specialize in building clean, responsive, and user-friendly web interfaces using <span className="font-semibold text-primary-600">React</span>, <span className="font-semibold text-primary-600">JavaScript</span>, and <span className="font-semibold text-primary-600">Tailwind CSS</span>.
+              I'm a <span className="font-semibold text-gradient-accent">Frontend Developer</span> and <span className="font-semibold text-gradient-accent">Web Designer</span>. I specialize in building clean, responsive, and user-friendly web interfaces using <span className="font-semibold text-primary-600">React</span>, <span className="font-semibold text-primary-600">JavaScript</span>, and <span className="font-semibold text-primary-600">Tailwind CSS</span>.
             </p>
             
             <p className="text-lg text-neutral-700 leading-relaxed">
